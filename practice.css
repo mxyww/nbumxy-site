@@ -1,0 +1,98 @@
+body.term-page, body.course-page, body.quiz-page {
+  --ink: #172941;
+  --paper: #f3f6fa;
+  --tint: #e7eefb;
+  --accent: #2849a4;
+  --deep: #192f68;
+  --primary-color: var(--accent);
+  --primary-dark: var(--deep);
+  --primary-light: var(--tint);
+  --secondary-color: var(--deep);
+  --dark-color: var(--ink);
+  --gray-color: #50627a;
+  --shadow: 0 12px 32px rgb(21 44 77 / 8%);
+  color: var(--ink);
+  background: radial-gradient(ellipse at 90% 0%, var(--tint), transparent 38rem), var(--paper);
+}
+
+body[data-course="security"] { --accent: #245a9c; --deep: #183966; --tint: #e3eefc; }
+body[data-course="iot"] { --accent: #15635e; --deep: #0e463f; --tint: #def2ed; }
+body[data-course="engineering"] { --accent: #55418e; --deep: #35285c; --tint: #ece7fa; }
+body[data-course="automata"] { --accent: #8b472c; --deep: #633320; --tint: #f7e9df; }
+
+:where(a, button):focus-visible {
+  outline: 3px solid var(--accent, #2849a4);
+  outline-offset: 4px;
+}
+
+.term-page .container { box-shadow: var(--shadow); }
+.term-page .subject-card,
+.course-page .chapter-card {
+  background: #fff;
+  border: 1px solid #dce5ef;
+  box-shadow: 0 3px 12px rgb(21 44 77 / 5%);
+}
+
+.term-page .subject-card:nth-child(1) .subject-icon { background: #245a9c; }
+.term-page .subject-card:nth-child(2) .subject-icon { background: #15635e; }
+.term-page .subject-card:nth-child(3) .subject-icon { background: #55418e; }
+.term-page .subject-card:nth-child(4) .subject-icon { background: #8b472c; }
+
+.course-page .bg-pattern { display: none; }
+.course-page .banner {
+  border-radius: 20px;
+  background: linear-gradient(120deg, var(--deep), var(--accent));
+}
+.course-page .chapter-card { --chapter-color: var(--accent); }
+.course-page .chapter-card .chapter-number {
+  color: var(--accent);
+  background: var(--tint);
+}
+.course-page .chapter-meta { margin-block-start: auto; }
+
+.quiz-page .header, .quiz-page .container, .quiz-page .quiz-source { max-width: 1080px; }
+.quiz-page .header {
+  margin-bottom: 12px;
+  column-gap: 18px;
+}
+.quiz-page .page-title {
+  color: var(--ink);
+  background: none;
+  font-size: clamp(1.05rem, 3vw, 1.65rem);
+  line-height: 1.45;
+}
+.quiz-page .back-btn { flex: 0 0 auto; padding: 10px 15px; }
+.quiz-page .quiz-source {
+  margin: 0 auto 18px;
+  color: #485d78;
+  font-size: .88rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.quiz-page .quiz-source span {
+  color: var(--accent);
+  font-weight: 700;
+  margin-inline-end: .6rem;
+}
+.quiz-page .question-container { min-width: 0; border: 1px solid #dce5ef; }
+.quiz-page .question-title { line-height: 1.55; overflow-wrap: anywhere; }
+.quiz-page .option { border-radius: 12px; }
+.quiz-page .option-text { overflow-wrap: anywhere; }
+.quiz-page .feedback-explanation { line-height: 1.7; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .quiz-page .sidebar { order: 0; }
+}
+@media (max-width: 500px) {
+  .quiz-page { padding: 12px; }
+  .quiz-page .header { flex-wrap: wrap; row-gap: 10px; padding-block: 8px; }
+  .quiz-page .question-container { padding: 18px; }
+  .quiz-page .container { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.term-page *, body.course-page *, body.quiz-page * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+

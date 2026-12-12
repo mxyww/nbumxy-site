@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软件工程</title>
+    <style>
+        :root {
+            --primary-color: #00838F;
+            --primary-light: #4FB3BF;
+            --primary-dark: #005662;
+            --secondary-color: #1565C0;
+            --accent-color: #E65100;
+            --light-color: #f5f5f5;
+            --dark-color: #212121;
+            --gray-color: #616161;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef1f5 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+            padding: 20px;
+            position: relative;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 131, 143, 0.06) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(21, 101, 192, 0.06) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(230, 81, 0, 0.05) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" opacity="0.1"><path d="M0,0 L100,0 L100,100 Z" fill="white"/></svg>');
+            background-size: cover;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .course-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .course-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .course-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .chapter-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border-top: 6px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-top-color: var(--secondary-color);
+        }
+
+        .chapter-card:nth-child(3n+1) {
+            border-top-color: var(--primary-color);
+        }
+
+        .chapter-card:nth-child(3n+2) {
+            border-top-color: var(--secondary-color);
+        }
+
+        .chapter-card:nth-child(3n+3) {
+            border-top-color: var(--accent-color);
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 131, 143, 0.03) 0%, rgba(21, 101, 192, 0.03) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .chapter-card:hover::before {
+            opacity: 1;
+        }
+
+        .chapter-number {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .chapter-card:nth-child(3n+1) .chapter-number {
+            color: var(--primary-color);
+        }
+
+        .chapter-card:nth-child(3n+2) .chapter-number {
+            color: var(--secondary-color);
+        }
+
+        .chapter-card:nth-child(3n+3) .chapter-number {
+            color: var(--accent-color);
+        }
+
+        .chapter-number::before {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: currentColor;
+            border-radius: 50%;
+            margin-right: 10px;
+            opacity: 0.2;
+        }
+
+        .chapter-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .chapter-desc {
+            font-size: 14px;
+            color: var(--gray-color);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .chapter-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--gray-color);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding-top: 15px;
+        }
+
+        .questions-count {
+            display: flex;
+            align-items: center;
+        }
+
+        .questions-count i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            border: 2px solid transparent;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray-color);
+            font-size: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            padding: 15px 25px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray-color);
+            display: block;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 1100px) {
+            .chapters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .course-icon {
+                margin-top: 20px;
+            }
+            .chapters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            .back-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+            .banner {
+                padding: 20px;
+            }
+            .course-title {
+                font-size: 26px;
+            }
+            .course-subtitle {
+                font-size: 16px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chapter-card {
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .chapter-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        .chapter-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .chapter-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        .chapter-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+        .chapter-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+        .chapter-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+        .chapter-card:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+        .chapter-card:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../practice.css">
+</head>
+<body class="course-page" data-course="engineering">
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <a href="../index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            返回大三上学期
+        </a>
+
+        <div class="banner">
+            <div class="banner-content">
+                <div>
+                    <h1 class="course-title">软件工程</h1>
+                    <p class="course-subtitle">合并同主题课件，结合 SafeHome 案例练习分析与设计。 题目根据课件编写。</p>
+                </div>
+                <div class="course-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapters-grid">
+<a href="01 软件工程导论.html" class="chapter-card">
+<div class="chapter-number">专题 01</div>
+<h2 class="chapter-title">软件工程导论</h2>
+<p class="chapter-desc">软件特性、工程化开发与 AI 辅助</p>
+<div class="chapter-meta"><div class="questions-count">10 道单选题</div></div>
+</a>
+<a href="02 软件过程与敏捷开发.html" class="chapter-card">
+<div class="chapter-number">专题 02</div>
+<h2 class="chapter-title">软件过程与敏捷开发</h2>
+<p class="chapter-desc">过程模型、迭代、Scrum 与 XP</p>
+<div class="chapter-meta"><div class="questions-count">10 道单选题</div></div>
+</a>
+<a href="03 软件需求与需求建模.html" class="chapter-card">
+<div class="chapter-number">专题 03</div>
+<h2 class="chapter-title">软件需求与需求建模</h2>
+<p class="chapter-desc">需求类型、用例、分析类和 AI 辅助验证</p>
+<div class="chapter-meta"><div class="questions-count">10 道单选题</div></div>
+</a>
+<a href="04 软件设计、UML 与面向对象设计.html" class="chapter-card">
+<div class="chapter-number">专题 04</div>
+<h2 class="chapter-title">软件设计、UML 与面向对象设计</h2>
+<p class="chapter-desc">架构、耦合、对象协作和行为模型</p>
+<div class="chapter-meta"><div class="questions-count">10 道单选题</div></div>
+</a>
+<a href="05 面向数据流设计与 SafeHome.html" class="chapter-card">
+<div class="chapter-number">专题 05</div>
+<h2 class="chapter-title">面向数据流设计与 SafeHome</h2>
+<p class="chapter-desc">数据流图、数据字典和报警案例</p>
+<div class="chapter-meta"><div class="questions-count">10 道单选题</div></div>
+</a>
+<a href="06 版本与开发任务管理.html" class="chapter-card">
+<div class="chapter-number">专题 06</div>
+<h2 class="chapter-title">版本与开发任务管理</h2>
+<p class="chapter-desc">提交、分支、评审和任务验收</p>
+<div class="chapter-meta"><div class="questions-count">10 道单选题</div></div>
+</a>
+<a href="07 软件测试.html" class="chapter-card">
+<div class="chapter-number">专题 07</div>
+<h2 class="chapter-title">软件测试</h2>
+<p class="chapter-desc">等价类、边界值、路径与回归验证</p>
+<div class="chapter-meta"><div class="questions-count">10 道单选题</div></div>
+</a>
+<a href="08 高质量编码.html" class="chapter-card">
+<div class="chapter-number">专题 08</div>
+<h2 class="chapter-title">高质量编码</h2>
+<p class="chapter-desc">重构、异常处理、代码评审与质量验证</p>
+<div class="chapter-meta"><div class="questions-count">10 道单选题</div></div>
+</a>
+        </div>
+
+        <div class="footer">
+            <div class="stats">
+<div class="stat-item"><span class="stat-value">8</span><span class="stat-label">个练习专题</span></div><div class="stat-item"><span class="stat-value">80</span><span class="stat-label">道单选题</span></div>
+            </div>
+            <p class="copyright">
+                © 2026 宁波大学 M CHINE. 保留所有权利。
+            </p>
+            <p style="font-size: 12px; margin-top: 10px; color: #aaa;">详细工程项目可见<a href="https://github.com/mxyww/nbumxy-site" target="_blank">https://github.com/mxyww/nbumxy-site</a></p>
+        </div>
+    </div>
+
+</body>
+</html>
